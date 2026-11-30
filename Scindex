@@ -8,6 +8,6 @@
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "-",
-    "script": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Alaricvoneltz/Alaricgui-/refs/heads/main/Main\"))()"
+    "script": "loadstring(game:HttpGet(\""))()"
   }
 ]
