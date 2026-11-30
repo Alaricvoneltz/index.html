@@ -1,13 +1,13 @@
 [
   {
-    "title": "Alaric Hub | The Hollow",
-    "game": "The Hollow",
+    "title": "Alaric | BBC Wonder Chase",
+    "game": "BBC Wonder Chase",
     "status": "Working",
-    "thumbnail": "https://link-gambar-thumbnail-kamu.jpg",
-    "mapUrl": "https://www.roblox.com/games/ID_MAP",
-    "keyRequired": true,
+    "thumbnail": "https://tr.rbxcdn.com/180DAY-80935b50851409932678f1cf1223481c/768/432/Image/Webp/noFilter",
+    "mapUrl": "https://www.roblox.com/games/16351911381/BBC-Wonder-Chase-The-Reluctant-Vampire#!/game-instances",
+    "keyRequired": false,
     "keyUrl": "/key",
-    "description": "Auto win Zombie Bridge, teleport lantai 1-9, dan helper event lengkap.",
+    "description": "-",
     "script": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/Alaricvoneltz/Alaricgui-/refs/heads/main/Main\"))()"
   }
 ]
