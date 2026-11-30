@@ -8,6 +8,6 @@
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "-",
-    "script": "loadstring(game:HttpGet(\""))()"
+    "script": ""
   }
 ]
