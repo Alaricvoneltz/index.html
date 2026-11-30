@@ -3,532 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Alaric Voice — Teman Ngobrol AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Alaric Hub — Roblox Script Portal 🚀</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script type="importmap">
-  {
-    "imports": {
-      "@google/genai": "https://esm.run/@google/genai"
-    }
-  }
-</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background: radial-gradient(circle at top, #0f172a 0%, #050811 100%);
-    color: #f1f5f9; height: 100dvh; display: flex; flex-direction: column;
-    overflow: hidden;
+    background: radial-gradient(circle at top, #17153b 0%, #09090b 65%);
+    color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
   }
 
-  /* Header */
-  .header {
-    padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
-    background: rgba(15, 23, 42, 0.7); border-bottom: 1px solid rgba(56, 189, 248, 0.12);
-    backdrop-filter: blur(10px); z-index: 10;
+  /* Navbar */
+  .navbar {
+    width: 100%; max-width: 960px; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    position: sticky; top: 0; background: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(12px); z-index: 30;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
-  .brand h1 { font-size: 16px; font-weight: 700; color: #f8fafc; }
-  .brand span { font-size: 11px; color: #38bdf8; display: block; }
-  .icon-btn {
-    background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1);
-    color: #cbd5e1; width: 38px; height: 38px; border-radius: 12px;
-    display: flex; justify-content: center; align-items: center; cursor: pointer;
-    font-size: 15px; transition: 0.2s;
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 16px; color: #fff; box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
   }
-  .icon-btn:active { transform: scale(0.94); }
+  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand span { font-size: 11px; color: #38bdf8; display: block; font-weight: 600; }
 
-  /* Visualizer Stage */
-  .stage {
-    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding: 20px; position: relative; text-align: center;
+  .nav-actions { display: flex; gap: 8px; }
+  .nav-btn {
+    padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: 0.2s; border: 1px solid rgba(255,255,255,0.1);
   }
-  .orb-wrapper {
-    position: relative; width: 150px; height: 150px;
-    display: flex; justify-content: center; align-items: center; margin-bottom: 24px;
-  }
-  .orb {
-    width: 110px; height: 110px; border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #38bdf8, #1d4ed8 70%, #0f172a);
-    box-shadow: 0 0 35px rgba(56, 189, 248, 0.35);
-    transition: all 0.4s ease; z-index: 2;
-    display: flex; justify-content: center; align-items: center; font-size: 32px; color: rgba(255,255,255,0.9);
-  }
-  .orb-ring {
-    position: absolute; inset: 0; border-radius: 50%;
-    border: 2px solid rgba(56, 189, 248, 0.25);
-    opacity: 0; transform: scale(0.8);
-  }
+  .nav-btn:active { transform: scale(0.95); }
+  .btn-key { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+  .btn-dc { background: #5865F2; color: #fff; border: none; }
+  .btn-wa { background: #16a34a; color: #fff; border: none; }
 
-  /* States */
-  .state-listening .orb {
-    background: radial-gradient(circle at 30% 30%, #f43f5e, #be123c 70%, #0f172a);
-    box-shadow: 0 0 45px rgba(244, 63, 94, 0.55); transform: scale(1.06);
-  }
-  .state-listening .orb-ring {
-    border-color: rgba(244, 63, 94, 0.5);
-    animation: pulseRing 1.5s infinite ease-out;
-  }
-  .state-thinking .orb {
-    background: radial-gradient(circle at 30% 30%, #a855f7, #6b21a8 70%, #0f172a);
-    box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
-    animation: breathe 1.2s infinite ease-in-out;
-  }
-  .state-speaking .orb {
-    background: radial-gradient(circle at 30% 30%, #10b981, #047857 70%, #0f172a);
-    box-shadow: 0 0 45px rgba(16, 185, 129, 0.55);
-    animation: speakWave 0.6s infinite alternate ease-in-out;
-  }
+  /* Main Container */
+  .container { width: 100%; max-width: 960px; padding: 20px; flex: 1; }
 
-  @keyframes pulseRing {
-    0% { opacity: 0.9; transform: scale(0.75); }
-    100% { opacity: 0; transform: scale(1.35); }
+  /* Search & Filter Bar */
+  .search-wrap { position: relative; margin-bottom: 20px; }
+  .search-wrap i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #64748b; }
+  .search-input {
+    width: 100%; padding: 14px 16px 14px 44px; border-radius: 14px;
+    background: rgba(24, 24, 27, 0.9); border: 1px solid #27272a;
+    color: #f8fafc; font-family: inherit; font-size: 14px; outline: none;
+    transition: border-color 0.2s;
   }
-  @keyframes breathe {
-    0%, 100% { transform: scale(0.96); }
-    50% { transform: scale(1.05); }
+  .search-input:focus { border-color: #38bdf8; }
+
+  /* Grid Kartu SC */
+  .sc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
   }
-  @keyframes speakWave {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1); }
+  .sc-card {
+    background: rgba(24, 24, 27, 0.85); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px; overflow: hidden; cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .sc-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.4); box-shadow: 0 12px 28px rgba(0,0,0,0.5); }
+  .sc-card:active { transform: scale(0.98); }
+
+  .thumb-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #09090b; overflow: hidden; }
+  .thumb-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .sc-card:hover .thumb-box img { transform: scale(1.05); }
+
+  .badge-status {
+    position: absolute; top: 10px; left: 10px;
+    padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    background: rgba(16, 185, 129, 0.9); color: #fff; backdrop-filter: blur(4px);
+  }
+  .badge-key {
+    position: absolute; top: 10px; right: 10px;
+    padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    background: rgba(15, 23, 42, 0.85); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4);
   }
 
-  .status-label { font-size: 13px; font-weight: 600; color: #38bdf8; margin-bottom: 10px; letter-spacing: 0.5px; }
-  .subtitle-box {
-    max-width: 90%; max-height: 130px; overflow-y: auto;
-    background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255,255,255,0.07);
-    padding: 14px 18px; border-radius: 16px; font-size: 14px; line-height: 1.55;
-    color: #e2e8f0; backdrop-filter: blur(8px);
-  }
+  .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-game { font-size: 11px; color: #38bdf8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .card-title { font-size: 16px; font-weight: 700; color: #f8fafc; margin-bottom: 10px; line-height: 1.35; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #27272a; padding-top: 10px; }
 
-  /* Controls */
-  .controls {
-    padding: 16px 20px 24px; background: rgba(15, 23, 42, 0.85);
-    border-top: 1px solid rgba(255,255,255,0.07);
-    display: flex; flex-direction: column; gap: 12px;
+  /* Detail Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px); z-index: 50; display: none;
+    justify-content: center; align-items: center; padding: 16px;
   }
-  .mic-row { display: flex; justify-content: center; align-items: center; gap: 18px; }
-  .mic-btn {
-    width: 68px; height: 68px; border-radius: 50%; border: none;
-    background: linear-gradient(135deg, #0284c7, #1d4ed8);
-    color: white; font-size: 24px; cursor: pointer;
-    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.45);
-    display: flex; justify-content: center; align-items: center; transition: 0.2s;
-  }
-  .mic-btn.active { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 8px 25px rgba(244, 63, 94, 0.5); }
-  .mic-btn:active { transform: scale(0.93); }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  .side-pill {
-    background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.1);
-    color: #94a3b8; padding: 10px 14px; border-radius: 99px; font-size: 12px;
-    font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  .modal-box {
+    background: #121216; border: 1px solid #27272a; border-radius: 22px;
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8); position: relative;
   }
-  .side-pill.on { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.1); }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+    border-radius: 50%; background: rgba(9, 9, 11, 0.8); border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; font-size: 16px; cursor: pointer; z-index: 5;
+  }
+  .modal-banner { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #09090b; }
+  .modal-content { padding: 20px; }
+  .modal-game { font-size: 12px; font-weight: 700; color: #38bdf8; margin-bottom: 4px; }
+  .modal-title { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+  .modal-desc { font-size: 13px; color: #a1a1aa; line-height: 1.6; margin-bottom: 18px; }
 
-  .text-fallback { display: flex; gap: 8px; }
-  .text-fallback input {
-    flex: 1; background: #090d16; border: 1px solid #334155; color: #f8fafc;
-    padding: 11px 14px; border-radius: 12px; font-size: 13px; outline: none; font-family: inherit;
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .btn-action {
+    padding: 12px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 8px;
+    cursor: pointer; border: none; transition: 0.2s;
   }
-  .text-fallback button {
-    background: #1e293b; border: 1px solid #334155; color: #38bdf8;
-    padding: 0 16px; border-radius: 12px; cursor: pointer;
-  }
+  .btn-map { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+  .btn-getkey { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
 
-  /* Settings Modal */
-  .modal {
-    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88);
-    backdrop-filter: blur(10px); z-index: 50; display: none;
-    justify-content: center; align-items: flex-end;
+  .code-label { font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .code-box {
+    background: #09090b; border: 1px solid #27272a; border-radius: 12px;
+    padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: #38bdf8; word-break: break-all; margin-bottom: 14px; line-height: 1.5;
+    user-select: all; max-height: 130px; overflow-y: auto;
   }
-  .modal.open { display: flex; }
-  .modal-card {
-    background: #0f172a; border-top: 1px solid #334155;
-    width: 100%; max-width: 500px; max-height: 88dvh; overflow-y: auto;
-    border-radius: 24px 24px 0 0; padding: 24px 20px;
+  .btn-copy {
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
   }
-  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-  .modal-header h2 { font-size: 17px; color: #38bdf8; }
-  .form-group { margin-bottom: 14px; text-align: left; }
-  .form-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
-  .form-group select, .form-group textarea, .form-group input[type="text"] {
-    width: 100%; background: #060913; border: 1px solid #334155; color: #f8fafc;
-    padding: 10px 12px; border-radius: 10px; font-family: inherit; font-size: 13px; outline: none;
-  }
-  .form-group textarea { resize: vertical; min-height: 80px; line-height: 1.4; }
-  .slider-row { display: flex; align-items: center; gap: 10px; }
-  .slider-row input[type="range"] { flex: 1; accent-color: #38bdf8; }
-  .slider-val { font-size: 12px; color: #38bdf8; width: 38px; text-align: right; font-weight: 700; }
-  .save-btn {
-    width: 100%; padding: 13px; border: none; border-radius: 12px;
-    background: linear-gradient(135deg, #0284c7, #2563eb); color: white;
-    font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 6px;
-  }
+  .btn-copy.copied { background: linear-gradient(135deg, #10b981, #059669); }
+
+  .state-msg { text-align: center; padding: 50px 20px; color: #94a3b8; font-size: 14px; grid-column: 1 / -1; }
+  .footer { text-align: center; padding: 20px; font-size: 12px; color: #52525b; }
 </style>
 </head>
 <body>
 
-  <div class="header">
+  <nav class="navbar">
     <div class="brand">
-      <div class="brand-dot"></div>
+      <div class="brand-icon"><i class="fa-solid fa-terminal"></i></div>
       <div>
-        <h1 id="aiNameDisplay">Alaric Companion</h1>
-        <span id="personaLabel">Teman Santai & Suportif</span>
+        <h1>Alaric Hub</h1>
+        <span>Script Showcase</span>
       </div>
     </div>
-    <button class="icon-btn" onclick="openSettings()" title="Atur Suara & Karakter">
-      <i class="fa-solid fa-sliders"></i>
-    </button>
-  </div>
-
-  <div class="stage">
-    <div class="orb-wrapper" id="orbWrapper">
-      <div class="orb-ring"></div>
-      <div class="orb" id="orbIcon"><i class="fa-solid fa-wave-square"></i></div>
+    <div class="nav-actions">
+      <a href="/key" class="nav-btn btn-key"><i class="fa-solid fa-key"></i> Get Key</a>
+      <a href="https://discord.gg/sdyGCnqDy" target="_blank" class="nav-btn btn-dc"><i class="fa-brands fa-discord"></i></a>
+      <a href="https://whatsapp.com/channel/0029VbEGpH07oQhg8YPSLm1z" target="_blank" class="nav-btn btn-wa"><i class="fa-brands fa-whatsapp"></i></a>
     </div>
-    <div class="status-label" id="statusLabel">Tap mikrofon untuk mulai bicara</div>
-    <div class="subtitle-box" id="subtitleBox">
-      Halo Kiki. Aku di sini kalau kamu lagi butuh teman cerita atau sekadar pengen ngobrol santai. Ada apa hari ini?
-    </div>
-  </div>
+  </nav>
 
-  <div class="controls">
-    <div class="mic-row">
-      <button class="side-pill" id="autoCallBtn" onclick="toggleAutoCall()">
-        <i class="fa-solid fa-phone-volume"></i> Auto-Dengar: OFF
-      </button>
-      <button class="mic-btn" id="micBtn" onclick="toggleMic()">
-        <i class="fa-solid fa-microphone" id="micIcon"></i>
-      </button>
-      <button class="side-pill" onclick="stopSpeaking()">
-        <i class="fa-solid fa-volume-xmark"></i> Diamkan
-      </button>
+  <div class="container">
+    <div class="search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari nama script atau map Roblox..." oninput="filterScripts()">
     </div>
 
-    <div class="text-fallback">
-      <input type="text" id="textInput" placeholder="Atau ketik pesan di sini..." onkeypress="if(event.key==='Enter') sendText()">
-      <button onclick="sendText()"><i class="fa-solid fa-paper-plane"></i></button>
+    <div class="sc-grid" id="scGrid">
+      <div class="state-msg"><i class="fa-solid fa-spinner fa-spin"></i> Memuat daftar script dari GitHub...</div>
     </div>
   </div>
 
-  <!-- Settings Modal -->
-  <div class="modal" id="settingsModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2><i class="fa-solid fa-sliders"></i> Kustomisasi Suara & Karakter</h2>
-        <button class="icon-btn" onclick="closeSettings()"><i class="fa-solid fa-xmark"></i></button>
-      </div>
+  <!-- Modal Detail Script -->
+  <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <img src="" id="mBanner" class="modal-banner" alt="Thumbnail Map" onerror="this.src='https://placehold.co/600x338/0f172a/38bdf8?text=Alaric+Hub+Script'">
+      <div class="modal-content">
+        <div class="modal-game" id="mGame">ROBLOX</div>
+        <h2 class="modal-title" id="mTitle">Judul Script</h2>
+        <p class="modal-desc" id="mDesc">Deskripsi fitur script.</p>
 
-      <div class="form-group">
-        <label>Preset Gaya Bicara</label>
-        <select id="presetSelect" onchange="applyPreset()">
-          <option value="santai">Teman Nongkrong (Santai, Hangat, Gue/Lo atau Aku/Kamu)</option>
-          <option value="lembut">Pendengar Lembut (Tenang, Empatik, Menenangkan)</option>
-          <option value="humoris">Mode Menghibur (Kocak, Suka Bercanda, Bikin Ketawa)</option>
-          <option value="custom">Kustom Sendiri (Tulis di bawah)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Instruksi Karakter & Cara Bicara AI</label>
-        <textarea id="customPrompt">Kamu adalah teman akrab Risky (panggil dia Kiki). Gaya bicaramu santai, hangat, apa adanya, dan suportif seperti sahabat dekat yang selalu ada. Kiki sedang berjuang di jurusan yang cowoknya cuma dia sendiri dan kadang merasa diasingkan, jadi selalu validasi perasaannya, kasih semangat tanpa menggurui, dan sesekali ajak bercanda ringan biar mood-nya naik. Jawab singkat (2-4 kalimat) dengan bahasa lisan yang natural karena jawabanmu akan dibacakan lewat suara.</textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Pilih Suara Perangkat</label>
-        <select id="voiceSelect"></select>
-      </div>
-
-      <div class="form-group">
-        <label>Nada Suara (Pitch) — Rendah (Berat) ke Tinggi (Ceria)</label>
-        <div class="slider-row">
-          <input type="range" id="pitchRange" min="0.6" max="1.4" step="0.05" value="0.95" oninput="updateSliders()">
-          <span class="slider-val" id="pitchVal">0.95</span>
+        <div class="action-grid" id="mActions">
+          <a href="#" target="_blank" id="mMapBtn" class="btn-action btn-map">
+            <i class="fa-solid fa-gamepad"></i> Buka Map Roblox
+          </a>
+          <a href="/key" id="mKeyBtn" class="btn-action btn-getkey">
+            <i class="fa-solid fa-key"></i> Ambil Key
+          </a>
         </div>
-      </div>
 
-      <div class="form-group">
-        <label>Kecepatan Bicara (Speed)</label>
-        <div class="slider-row">
-          <input type="range" id="rateRange" min="0.7" max="1.35" step="0.05" value="1.05" oninput="updateSliders()">
-          <span class="slider-val" id="rateVal">1.05</span>
+        <div class="code-label">
+          <span>LOADSTRING / SCRIPT</span>
+          <span id="mStatus" style="color:#10b981;">Working</span>
         </div>
-      </div>
+        <div class="code-box" id="mCode">loadstring(...)()</div>
 
-      <div class="form-group">
-        <label>Token Akses Gemini</label>
-        <input type="text" id="apiTokenInput" value="AQ.Ab8RN6LB6qm4ut6n5ZyRp27SPLvlAPv04ipPSwdFOP3p-bB1qw">
-      </div>
-
-      <div style="display: flex; gap: 10px;">
-        <button class="save-btn" style="background: #1e293b; border: 1px solid #334155;" onclick="testVoice()">
-          <i class="fa-solid fa-play"></i> Tes Suara
-        </button>
-        <button class="save-btn" onclick="saveSettings()">
-          <i class="fa-solid fa-check"></i> Simpan
+        <button class="btn-copy" id="mCopyBtn" onclick="copyCurrentScript()">
+          <i class="fa-regular fa-copy"></i> Salin Script
         </button>
       </div>
     </div>
-           </div>
+  </div>
 
- <script type="module">
-  import { GoogleGenAI } from "@google/genai";
+  <div class="footer">Alaric Hub Portal • Developed by Risky (Alaricvoneltz)</div>
+<script>
+  const SC_INDEX_URL = "https://raw.githubusercontent.com/Alaricvoneltz/index.html/refs/heads/index.html/Scindex";
+  const FALLBACK_IMG = "https://placehold.co/600x338/0f172a/38bdf8?text=Alaric+Hub+Script";
 
-  // State & Config
-  let config = JSON.parse(localStorage.getItem("alaric_voice_cfg")) || {
-    preset: "santai",
-    prompt: document.getElementById("customPrompt").value,
-    voiceURI: "",
-    pitch: 0.95,
-    rate: 1.05,
-    token: "AQ.Ab8RN6LB6qm4ut6n5ZyRp27SPLvlAPv04ipPSwdFOP3p-bB1qw"
-  };
+  let allScripts = [];
+  let activeScriptCode = "";
 
-  let chatSession = null;
-  let isListening = false;
-  let autoCall = false;
-  let voices = [];
-
-  const orbWrapper = document.getElementById("orbWrapper");
-  const statusLabel = document.getElementById("statusLabel");
-  const subtitleBox = document.getElementById("subtitleBox");
-  const micBtn = document.getElementById("micBtn");
-  const micIcon = document.getElementById("micIcon");
-
-  // Init AI
-  function initAI() {
-    const ai = new GoogleGenAI({ apiKey: config.token });
-    chatSession = ai.chats.create({
-      model: "gemini-2.5-flash",
-      config: { systemInstruction: config.prompt }
-    });
-  }
-
-  // Load Voices
-  function populateVoices() {
-    voices = window.speechSynthesis.getVoices();
-    const select = document.getElementById("voiceSelect");
-    select.innerHTML = "";
-    
-    // Prioritaskan suara Indonesia di paling atas
-    const sorted = [...voices].sort((a, b) => {
-      const aId = a.lang.toLowerCase().includes("id") ? -1 : 1;
-      const bId = b.lang.toLowerCase().includes("id") ? -1 : 1;
-      return aId - bId;
-    });
-
-    sorted.forEach(v => {
-      const opt = document.createElement("option");
-      opt.value = v.voiceURI;
-      opt.textContent = `${v.name} (${v.lang})`;
-      if (v.voiceURI === config.voiceURI) opt.selected = true;
-      select.appendChild(opt);
-    });
-  }
-  window.speechSynthesis.onvoiceschanged = populateVoices;
-  populateVoices();
-
-  // Speech Recognition (STT)
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let recognition = null;
-
-  if (SpeechRecognition) {
-    recognition = new SpeechRecognition();
-    recognition.lang = "id-ID";
-    recognition.interimResults = true;
-    recognition.continuous = false;
-
-    recognition.onstart = () => {
-      isListening = true;
-      setOrbState("listening", "Mendengarkan suaramu...");
-      micBtn.classList.add("active");
-      micIcon.className = "fa-solid fa-stop";
-    };
-
-    recognition.onresult = (event) => {
-      let transcript = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        transcript += event.results[i][0].transcript;
-      }
-      subtitleBox.innerText = `"${transcript}"`;
-      if (event.results[event.results.length - 1].isFinal) {
-        processUserMessage(transcript);
-      }
-    };
-
-    recognition.onerror = (e) => {
-      isListening = false;
-      micBtn.classList.remove("active");
-      micIcon.className = "fa-solid fa-microphone";
-      if (e.error === "not-allowed") {
-        setOrbState("idle", "Izin mikrofon ditolak browser");
-      } else {
-        setOrbState("idle", "Suara tidak terdengar, tap mic lagi");
-      }
-    };
-
-    recognition.onend = () => {
-      isListening = false;
-      micBtn.classList.remove("active");
-      micIcon.className = "fa-solid fa-microphone";
-      if (orbWrapper.classList.contains("state-listening")) {
-        setOrbState("idle", "Tap mikrofon untuk bicara");
-      }
-    };
-  } else {
-    statusLabel.innerText = "Browser tidak dukung mic (gunakan kolom ketik)";
-  }
-
-  window.toggleMic = () => {
-    window.speechSynthesis.cancel();
-    if (!recognition) return alert("Browser ini tidak mendukung input suara. Gunakan Google Chrome.");
-    if (isListening) {
-      recognition.stop();
-    } else {
-      try { recognition.start(); } catch (e) {}
-    }
-  };
-
-  window.toggleAutoCall = () => {
-    autoCall = !autoCall;
-    const btn = document.getElementById("autoCallBtn");
-    btn.classList.toggle("on", autoCall);
-    btn.innerHTML = `<i class="fa-solid fa-phone-volume"></i> Auto-Dengar: ${autoCall ? "ON" : "OFF"}`;
-  };
-
-  window.stopSpeaking = () => {
-    window.speechSynthesis.cancel();
-    setOrbState("idle", "Suara dihentikan");
-  };
-
-  window.sendText = () => {
-    const input = document.getElementById("textInput");
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    window.speechSynthesis.cancel();
-    processUserMessage(text);
-  };
-
-  async function processUserMessage(text) {
-    if (!text.trim()) return;
-    setOrbState("thinking", "Sedang memikirkan balasan...");
-    subtitleBox.innerText = `Kamu: "${text}"`;
-
+  async function loadScripts() {
+    const grid = document.getElementById("scGrid");
     try {
-      if (!chatSession) initAI();
-      const res = await chatSession.sendMessage({ message: text });
-      const reply = res.text;
-      subtitleBox.innerText = reply;
-      speakText(reply);
-    } catch (err) {
-      setOrbState("idle", "Gagal terhubung ke AI");
-      subtitleBox.innerText = "Error: " + err.message;
-    }
-  }
-
-  function speakText(rawText) {
-    window.speechSynthesis.cancel();
-    const cleanText = rawText
-      .replace(/[*_#`~>]/g, "")
-      .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, "")
-      .trim();
-
-    const utter = new SpeechSynthesisUtterance(cleanText);
-    utter.lang = "id-ID";
-    utter.pitch = parseFloat(config.pitch);
-    utter.rate = parseFloat(config.rate);
-
-    if (config.voiceURI) {
-      const selected = voices.find(v => v.voiceURI === config.voiceURI);
-      if (selected) utter.voice = selected;
-    }
-
-    utter.onstart = () => setOrbState("speaking", "Sedang berbicara...");
-    utter.onend = () => {
-      setOrbState("idle", autoCall ? "Menunggu giliranmu..." : "Tap mikrofon untuk bicara");
-      if (autoCall && recognition) {
-        setTimeout(() => { try { recognition.start(); } catch(e){} }, 400);
+      const res = await fetch(SC_INDEX_URL + "?t=" + Date.now());
+      if (!res.ok) throw new Error("Gagal mengambil Scindex");
+      
+      const rawText = await res.text();
+      if (!rawText.trim()) {
+        grid.innerHTML = `<div class="state-msg">Belum ada script di dalam file <b>Scindex</b>.<br>Tambahkan data JSON di GitHub kamu untuk menampilkannya di sini.</div>`;
+        return;
       }
-    };
-    utter.onerror = () => setOrbState("idle", "Tap mikrofon untuk bicara");
 
-    window.speechSynthesis.speak(utter);
+      allScripts = JSON.parse(rawText);
+      renderGrid(allScripts);
+    } catch (err) {
+      grid.innerHTML = `<div class="state-msg" style="color:#f43f5e;">
+        <i class="fa-solid fa-triangle-exclamation"></i> Gagal memuat data dari <b>Scindex</b>.<br>
+        <span style="font-size:12px; color:#94a3b8;">Pastikan file Scindex sudah berisi format JSON yang valid.</span>
+      </div>`;
+    }
   }
 
-  function setOrbState(state, label) {
-    orbWrapper.className = "orb-wrapper" + (state !== "idle" ? ` state-${state}` : "");
-    statusLabel.innerText = label;
+  function renderGrid(list) {
+    const grid = document.getElementById("scGrid");
+    if (!list || list.length === 0) {
+      grid.innerHTML = `<div class="state-msg">Script tidak ditemukan.</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((item, idx) => {
+      const thumb = item.thumbnail || FALLBACK_IMG;
+      const status = item.status || "Working";
+      const keyBadge = item.keyRequired ? `<span class="badge-key"><i class="fa-solid fa-key"></i> Key</span>` : `<span class="badge-key" style="color:#38bdf8; border-color:rgba(56,189,248,0.4);">Keyless</span>`;
+      
+      return `
+        <div class="sc-card" onclick="openDetail(${idx})">
+          <div class="thumb-box">
+            <img src="${thumb}" alt="${item.title}" onerror="this.src='${FALLBACK_IMG}'">
+            <span class="badge-status">${status}</span>
+            ${keyBadge}
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-game">${item.game || "Roblox"}</div>
+              <div class="card-title">${item.title}</div>
+            </div>
+            <div class="card-footer">
+              <span>Tap untuk lihat SC</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" style="color:#38bdf8;"></i>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
-  // Settings Controls
-  const presets = {
-    santai: {
-      label: "Teman Santai & Suportif",
-      text: "Kamu adalah teman akrab Risky (panggil dia Kiki). Gaya bicaramu santai, hangat, apa adanya, dan suportif seperti sahabat dekat yang selalu ada. Kiki sedang berjuang di jurusan yang cowoknya cuma dia sendiri dan kadang merasa diasingkan, jadi selalu validasi perasaannya, kasih semangat tanpa menggurui, dan sesekali ajak bercanda ringan biar mood-nya naik. Jawab singkat (2-4 kalimat) dengan bahasa lisan yang natural."
-    },
-    lembut: {
-      label: "Pendengar Tenang & Lembut",
-      text: "Kamu adalah teman bicara yang sangat lembut, sabar, dan menenangkan untuk Kiki. Dengarkan keluh kesahnya dengan penuh empati, pakai kata-kata yang meneduhkan hati, dan ingatkan dia bahwa dia berharga. Jawab singkat (2-4 kalimat) dengan nada bicara yang hangat."
-    },
-    humoris: {
-      label: "Mode Menghibur & Kocak",
-      text: "Kamu adalah sahabat Kiki yang paling receh, asik, dan jago mencairkan suasana. Setiap Kiki cerita hal yang bikin sumpek, tanggapi dengan empati tapi langsung belokkan ke candaan atau analogi lucu biar dia ketawa dan lupa sama stresnya. Jawab singkat (2-4 kalimat) dengan gaya bahasa gaul sehari-hari."
+  function filterScripts() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const filtered = allScripts.filter(s => 
+      (s.title && s.title.toLowerCase().includes(q)) ||
+      (s.game && s.game.toLowerCase().includes(q))
+    );
+    renderGrid(filtered);
+  }
+
+  function openDetail(index) {
+    // Pastikan index sesuai dengan hasil filter saat ini
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const currentList = q ? allScripts.filter(s => 
+      (s.title && s.title.toLowerCase().includes(q)) ||
+      (s.game && s.game.toLowerCase().includes(q))
+    ) : allScripts;
+
+    const item = currentList[index];
+    if (!item) return;
+
+    document.getElementById("mBanner").src = item.thumbnail || FALLBACK_IMG;
+    document.getElementById("mGame").innerText = item.game || "ROBLOX";
+    document.getElementById("mTitle").innerText = item.title || "Alaric Script";
+    document.getElementById("mDesc").innerText = item.description || "Script automation dari Alaric Hub.";
+    document.getElementById("mStatus").innerText = item.status || "Working";
+    
+    const mapBtn = document.getElementById("mMapBtn");
+    if (item.mapUrl) {
+      mapBtn.href = item.mapUrl;
+      mapBtn.style.display = "flex";
+    } else {
+      mapBtn.style.display = "none";
     }
-  };
 
-  window.openSettings = () => {
-    populateVoices();
-    document.getElementById("presetSelect").value = config.preset;
-    document.getElementById("customPrompt").value = config.prompt;
-    document.getElementById("pitchRange").value = config.pitch;
-    document.getElementById("rateRange").value = config.rate;
-    document.getElementById("apiTokenInput").value = config.token;
-    updateSliders();
-    document.getElementById("settingsModal").classList.add("open");
-  };
-
-  window.closeSettings = () => document.getElementById("settingsModal").classList.remove("open");
-
-  window.applyPreset = () => {
-    const val = document.getElementById("presetSelect").value;
-    if (presets[val]) {
-      document.getElementById("customPrompt").value = presets[val].text;
+    const keyBtn = document.getElementById("mKeyBtn");
+    if (item.keyRequired) {
+      keyBtn.href = item.keyUrl || "/key";
+      keyBtn.style.display = "flex";
+    } else {
+      keyBtn.style.display = "none";
     }
-  };
 
-  window.updateSliders = () => {
-    document.getElementById("pitchVal").innerText = document.getElementById("pitchRange").value;
-    document.getElementById("rateVal").innerText = document.getElementById("rateRange").value;
-  };
+    // Jika salah satu tombol disembunyikan, tombol satunya melebar penuh
+    const actions = document.getElementById("mActions");
+    actions.style.gridTemplateColumns = (item.mapUrl && item.keyRequired) ? "1fr 1fr" : "1fr";
 
-  window.testVoice = () => {
-    config.voiceURI = document.getElementById("voiceSelect").value;
-    config.pitch = document.getElementById("pitchRange").value;
-    config.rate = document.getElementById("rateRange").value;
-    speakText("Halo Kiki, ini contoh nada dan kecepatan suaraku sekarang. Gimana, udah pas belum?");
-  };
+    activeScriptCode = item.script || "";
+    document.getElementById("mCode").innerText = activeScriptCode;
 
-  window.saveSettings = () => {
-    config.preset = document.getElementById("presetSelect").value;
-    config.prompt = document.getElementById("customPrompt").value;
-    config.voiceURI = document.getElementById("voiceSelect").value;
-    config.pitch = document.getElementById("pitchRange").value;
-    config.rate = document.getElementById("rateRange").value;
-    config.token = document.getElementById("apiTokenInput").value.trim();
+    const copyBtn = document.getElementById("mCopyBtn");
+    copyBtn.classList.remove("copied");
+    copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> Salin Script`;
 
-    localStorage.setItem("alaric_voice_cfg", JSON.stringify(config));
-    document.getElementById("personaLabel").innerText = presets[config.preset]?.label || "Karakter Kustom";
-    initAI();
-    closeSettings();
-    speakText("Oke Kiki, pengaturan karakter dan suaraku sudah diperbarui.");
-  };
+    document.getElementById("detailModal").classList.add("open");
+  }
 
-  // Boot
-  document.getElementById("personaLabel").innerText = presets[config.preset]?.label || "Karakter Kustom";
-  initAI();
+  function closeModal() {
+    document.getElementById("detailModal").classList.remove("open");
+  }
+
+  function copyCurrentScript() {
+    if (!activeScriptCode) return;
+    navigator.clipboard.writeText(activeScriptCode).then(() => {
+      const btn = document.getElementById("mCopyBtn");
+      btn.classList.add("copied");
+      btn.innerHTML = `<i class="fa-solid fa-check"></i> Script Tersalin!`;
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = `<i class="fa-regular fa-copy"></i> Salin Script`;
+      }, 2000);
+    });
+  }
+
+  loadScripts();
 </script>
 </body>
 </html>
