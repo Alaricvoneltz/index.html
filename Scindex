@@ -20,6 +20,6 @@
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "auto obby",
-    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/freeugcobbygrinds\"))()"
+    "script": "loadstring(game:HttpGet("https://baconguard.com/raw/freeugcobbygrinds"))()"
   }
 ]
