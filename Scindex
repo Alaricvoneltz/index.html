@@ -8,6 +8,6 @@
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "-",
-    "script": ""
+    "script": "loadstring(game:HttpGet("https://baconguard.com/raw/bbc-recorder"))()"
   }
 ]
