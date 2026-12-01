@@ -12,6 +12,18 @@
   },
 
   {
+    "title": "Alaric | Hyundai Future Adventure",
+    "game": "Hyundai Future Adventure",
+    "status": "Working",
+    "thumbnail": "https://tr.rbxcdn.com/180DAY-d67053085ad73b2d89988678f1bffcc9/768/432/Image/Webp/noFilter",
+    "mapUrl": "https://www.roblox.com/games/13457104744/Hyundai-Future-Adventure",
+    "keyRequired": false,
+    "keyUrl": "/key",
+    "description": "auto play and more",
+    "script": "loadstring(game:HttpGet(\"https://obfuscatorhub.lol/api/8OaIVmX1\"))()"
+  },
+
+  {
     "title": "Alaric | Free ugc grind obby",
     "game": "Free ugc grind obby",
     "status": "Working",
