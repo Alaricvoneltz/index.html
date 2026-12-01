@@ -12,14 +12,14 @@
   },
 
   {
-    "title": "Alaric | BBC Wonder Chase",
-    "game": "BBC Wonder Chase",
+    "title": "Alaric | Free ugc grind obby",
+    "game": "Free ugc grind obby",
     "status": "Working",
-    "thumbnail": "https://tr.rbxcdn.com/180DAY-80935b50851409932678f1cf1223481c/768/432/Image/Webp/noFilter",
-    "mapUrl": "https://www.roblox.com/games/16351911381/BBC-Wonder-Chase-The-Reluctant-Vampire#!/game-instances",
+    "thumbnail": "https://tr.rbxcdn.com/180DAY-309a8366e07e5a5bd8cbedbc2f7accf3/768/432/Image/Webp/noFilter",
+    "mapUrl": "https://www.roblox.com/games/124819280894808/Free-UGC-Grind-Obby",
     "keyRequired": false,
     "keyUrl": "/key",
-    "description": "Movement recorder & playback script for BBC Wonder Chase.",
-    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/bbc-recorder\"))()"
+    "description": "auto obby",
+    "script": "loadstring(game:HttpGet("https://baconguard.com/raw/freeugcobbygrinds"))()"
   }
 ]
