@@ -56,6 +56,6 @@
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "-",
-    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/the-great-build"\))()"
+    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/the-great-build\"))()"
   },
 ]
