@@ -20,7 +20,7 @@
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "auto play and more",
-    "script": "loadstring(game:HttpGet(\"https://obfuscatorhub.lol/api/8OaIVmX1\"))()"
+    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/hyundai\"))()"
   },
 
   {
