@@ -1,14 +1,14 @@
 [
   {
-    "title": "Alaric | BBC Wonder Chase",
-    "game": "BBC Wonder Chase",
+    "title": "Alaric | Milk XP",
+    "game": "Milk XP",
     "status": "Working",
-    "thumbnail": "https://tr.rbxcdn.com/180DAY-80935b50851409932678f1cf1223481c/768/432/Image/Webp/noFilter",
-    "mapUrl": "https://www.roblox.com/games/16351911381/BBC-Wonder-Chase-The-Reluctant-Vampire#!/game-instances",
+    "thumbnail": "https://tr.rbxcdn.com/180DAY-832de68a156edbb5fe74ced792d9189c/768/432/Image/Webp/noFilter",
+    "mapUrl": "https://www.roblox.com/games/74438617083938/milkXP",
     "keyRequired": false,
     "keyUrl": "/key",
     "description": "Movement recorder & playback script for BBC Wonder Chase.",
-    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/bbc-recorder\"))()"
+    "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/milk-xp\"))()"
   },
 
   {
