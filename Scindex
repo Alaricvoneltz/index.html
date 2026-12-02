@@ -45,7 +45,7 @@
     "keyUrl": "/key",
     "description": "auto obby",
     "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/freeugcobbygrinds\"))()"
-  }
+  },
 
   {
     "title": "Alaric | The Great Build",
@@ -57,5 +57,5 @@
     "keyUrl": "/key",
     "description": "-",
     "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/the-great-build\"))()"
-  },
+  }
 ]
