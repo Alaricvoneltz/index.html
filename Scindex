@@ -49,13 +49,13 @@
 
   {
     "title": "Alaric | The Great Build",
-    "game": "BBC Wonder Chase",
+    "game": "The Great Build",
     "status": "Working",
     "thumbnail": "https://tr.rbxcdn.com/180DAY-d276059e31445c0cad70c985dbae4806/768/432/Image/Webp/noFilter",
     "mapUrl": "https://www.roblox.com/id/games/98487757108234/The-Great-Build",
     "keyRequired": false,
     "keyUrl": "/key",
-    "description": "-",
+    "description": "no description",
     "script": "loadstring(game:HttpGet(\"https://baconguard.com/raw/the-great-build\"))()"
   }
 ]
