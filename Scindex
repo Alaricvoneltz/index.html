@@ -1,5 +1,17 @@
 [
   {
+    "title": "Alaric | Vodafone",
+    "game": "vodafone",
+    "status": "Working",
+    "thumbnail": "https://tr.rbxcdn.com/180DAY-3f8aee7e490e3045130e9aba64c4c95d/768/432/Image/Webp/noFilter",
+    "mapUrl": "https://www.roblox.com/id/games/8003084678/oMega-Obby-725-Stages",
+    "keyRequired": false,
+    "keyUrl": "/key",
+    "description": "Auto collect and auto delivery box",
+    "script": "loadstring(game:HttpGet(\"https://pastefy.app/WUA82XwU/raw\"))()"
+  },
+
+  {
     "title": "Alaric | Milk XP",
     "game": "Milk XP",
     "status": "Working",
