@@ -1,4 +1,17 @@
 [
+
+  {
+    "title": "Alaric | Slap battles",
+    "": "Slap battles",
+    "status": "Working",
+    "thumbnail": "https://tr.rbxcdn.com/180DAY-91a87ec7c3055778430a3f4eb54e286c/768/432/Image/Webp/noFilter",
+    "mapUrl": "https://www.roblox.com/games/6403373529/Slap-Battles",
+    "keyRequired": false,
+    "keyUrl": "/key",
+    "description": "auto collect golden gears,auto obby, auto fifteen,auto turboquest,auto pond clean up",
+    "script": "loadstring(game:HttpGet(\"https://pastefy.app/vkooZpw5/raw\"))()"
+  },
+
   {
     "title": "Alaric | Turbozaur",
     "": "Turbozaurs",
